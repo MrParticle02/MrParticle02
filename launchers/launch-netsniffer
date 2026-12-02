@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -a; source /home/particle/.config/nobara-security-suite/secrets.env 2>/dev/null || true; set +a
-pkexec bash -c "systemctl start redis 2>/dev/null || systemctl start valkey 2>/dev/null || true; systemctl stop netsniffer-worker 2>/dev/null || true; pkill -9 -f sniffer_service.py 2>/dev/null || true; systemd-run --unit=netsniffer-worker --collect --working-directory=/home/particle/nobara-security-suite/netsniffer --setenv=PYTHONPATH=/home/particle/.local/lib/python3.14/site-packages /usr/bin/python3 sniffer_service.py" || exit 1
+pkexec bash -c "systemctl start redis 2>/dev/null || systemctl start valkey 2>/dev/null || true; systemctl stop netsniffer-worker 2>/dev/null || true; pkill -9 -f sniffer_service.py 2>/dev/null || true; systemd-run --unit=netsniffer-worker --collect --working-directory=/home/particle/nobara-security-suite/netsniffer --setenv=PYTHONPATH=/home/particle/.local/lib/python3.14/site-packages /usr/bin/python3 [s]niffer_service.py" || exit 1
 pkill -9 -f "127.0.0.1:8000" 2>/dev/null || true
 sleep 0.4
 cd /home/particle/nobara-security-suite/netsniffer
