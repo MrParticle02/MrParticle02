@@ -122,13 +122,13 @@ class AiAnalyzeView(APIView):
             f"- Top Flows: {dict(ips.most_common(8))}"
         )
         try:
-            tags_res = urllib.request.urlopen("http://127.0.0", timeout=3)
+            tags_res = urllib.request.urlopen("http://127.0.0.1:11434/api/tags", timeout=3)
             models = json.loads(tags_res.read().decode()).get("models", [])
             if not models:
                 return Response({"analysis": "Ollama is running on 11434, but no models are pulled yet."})
             model_name = models[0]["name"]
             req_data = json.dumps({"model": model_name, "prompt": prompt, "stream": False}).encode()
-            req = urllib.request.Request("http://127.0.0", data=req_data, headers={"Content-Type": "application/json"})
+            req = urllib.request.Request("http://127.0.0.1:11434/api/generate", data=req_data, headers={"Content-Type": "application/json"})
             gen_res = urllib.request.urlopen(req, timeout=45)
             reply = json.loads(gen_res.read().decode()).get("response", "No response.")
             return Response({"model": model_name, "analysis": reply})
