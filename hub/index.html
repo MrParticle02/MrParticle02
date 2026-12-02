@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>Nobara Security Suite — Master Hub</title>
+<style>
+:root{--bg:#0d1117;--card:#161b22;--border:#30363d;--text:#e6edf3;--muted:#8b949e;--accent:#58a6ff;--green:#3fb950;--red:#f85149}
+*{box-sizing:border-box}body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,sans-serif;margin:0;padding:28px}
+.wrap{max-width:960px;margin:0 auto}.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:24px}
+h1{margin:0;font-size:24px;color:var(--accent)}.sub{color:var(--muted);font-size:13px;margin-top:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:16px;margin-bottom:20px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px;display:flex;flex-direction:column;justify-content:space-between}
+.head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.title{font-size:18px;font-weight:700}.port{font-family:monospace;font-size:12px;color:var(--muted);margin-left:8px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:99px;font-size:11px;font-weight:700;font-family:monospace}
+.on{background:rgba(63,185,80,.15);color:var(--green)}.off{background:rgba(248,81,73,.15);color:var(--red)}
+.dot{width:8px;height:8px;border-radius:50%;background:currentColor}
+.desc{font-size:13px;color:var(--muted);line-height:1.45;margin-bottom:16px}
+.btns{display:flex;gap:8px}button{background:#21262d;color:var(--text);border:1px solid var(--border);padding:8px 14px;border-radius:8px;font-weight:600;font-size:12px;cursor:pointer}
+button:hover{border-color:var(--accent);color:var(--accent)}button.primary{background:var(--accent);color:#0d1117;border:none}
+button.danger:hover{border-color:var(--red);color:var(--red)}
+.traps{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;font-family:monospace;font-size:12px}
+</style></head><body><div class="wrap">
+<div class="top"><div><h1>Nobara Security Suite // Master Hub</h1><div class="sub">Central command dashboard for local network telemetry, encryption, protocol labs & active defense</div></div>
+<button class="danger" onclick="ctl('stop_all')">Stop All Services</button></div>
+<div class="grid" id="cards"></div>
+<div class="traps"><span><b>DecoyNet Active Traps:</b></span><span id="trap-list">Checking ports...</span></div>
+</div>
+<script>
+async function refresh(){
+const r=await fetch('/api/status');const d=await r.json();
+document.getElementById('cards').innerHTML=d.apps.map(a=>`
+<div class="card"><div>
+<div class="head"><div><span class="title">${a.name}</span><span class="port">:${a.port}</span></div>
+<span class="pill ${a.online?'on':'off'}"><span class="dot"></span>${a.online?'ONLINE':'OFFLINE'}</span></div>
+<div class="desc">${a.desc}</div></div>
+<div class="btns">
+${a.online?`<button class="primary" onclick="openApp(${a.port})">Open App</button><button class="danger" onclick="ctl('stop','${a.id}')">Stop</button>`
+:`<button class="primary" onclick="ctl('start','${a.id}')">Launch Service</button>`}
+</div></div>`).join('');
+document.getElementById('trap-list').innerHTML=Object.entries(d.traps).map(([p,ok])=>`<span class="pill ${ok?'on':'off'}" style="margin-left:6px">:${p} ${ok?'ACTIVE':'CLOSED'}</span>`).join('');
+}
+function openApp(port){window.open(window.location.protocol+'//'+window.location.hostname+':'+port,'_blank');}
+async function ctl(action,id=''){await fetch('/api/ctl',{method:'POST',headers:{'Content-Type':'application/json','X-Hub-Token':'__HUB_TOKEN__'},body:JSON.stringify({action,id})});setTimeout(refresh,900);}
+setInterval(refresh,2000);refresh();
+</script></body></html>
