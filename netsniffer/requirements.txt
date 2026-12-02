@@ -1,0 +1,4 @@
+django
+scapy
+redis
+djangorestframework
