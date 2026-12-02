@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+pkill -9 -f "hub.py" 2>/dev/null || true
+sleep 0.3
+python3 /home/particle/nobara-security-suite/hub/hub.py >/dev/null 2>&1 &
+sleep 0.6
+URL=$(printf "http://%s:8080" "127.0.0.1")
+~/.local/bin/suite-window "$URL" "Security Suite Hub"

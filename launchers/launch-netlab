@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+fuser -k 8002/tcp 2>/dev/null || true
+cd /home/particle/nobara-security-suite/netlab
+PYTHONPATH=/home/particle/.local/lib/python3.14/site-packages python3 manage.py runserver 127.0.0.1:8002 --noreload --insecure >/dev/null 2>&1 &
+sleep 1.2
+URL=$(printf 'http://%s:8002' '127.0.0.1')
+~/.local/bin/suite-window "$URL" "NetLab"

@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+pkill -9 -f "127.0.0.1:8003" 2>/dev/null || true
+sleep 0.5
+cd /home/particle/nobara-security-suite/decoynet
+PYTHONPATH=/home/particle/.local/lib/python3.14/site-packages python3 manage.py runserver 127.0.0.1:8003 --noreload --insecure >/dev/null 2>&1 &
+sleep 1.2
+URL=$(printf "http://%s:8003" "127.0.0.1")
+~/.local/bin/suite-window "$URL" "DecoyNet"

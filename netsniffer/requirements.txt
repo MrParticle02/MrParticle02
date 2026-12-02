@@ -1,4 +1,0 @@
-django
-scapy
-redis
-djangorestframework

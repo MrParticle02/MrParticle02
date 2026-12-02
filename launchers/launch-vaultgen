@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -a; source /home/particle/.config/nobara-security-suite/secrets.env 2>/dev/null || true; set +a
+fuser -k 8001/tcp 2>/dev/null || true
+cd /home/particle/nobara-security-suite/vaultgen
+python3 manage.py runserver 127.0.0.1:8001 --noreload --insecure --insecure >/dev/null 2>&1 &
+SERVER_PID=$!
+sleep 1.5
+URL=$(printf 'http://%s:8001' '127.0.0.1')
+~/.local/bin/suite-window "$URL" "VaultGen"

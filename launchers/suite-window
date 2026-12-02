@@ -1,0 +1,35 @@
+#!/usr/bin/env python3
+import sys, subprocess, shutil
+
+url, title = sys.argv[1], sys.argv[2]
+
+# 1. Try native Linux GTK + WebKit2 standalone app window
+try:
+    import gi
+    gi.require_version("Gtk", "3.0")
+    try:
+        gi.require_version("WebKit2", "4.1")
+    except ValueError:
+        gi.require_version("WebKit2", "4.0")
+    from gi.repository import Gtk, WebKit2
+
+    win = Gtk.Window(title=title)
+    win.set_default_size(1120, 760)
+    win.connect("destroy", Gtk.main_quit)
+    view = WebKit2.WebView()
+    view.load_uri(url)
+    win.add(view)
+    win.show_all()
+    Gtk.main()
+    sys.exit(0)
+except Exception:
+    pass
+
+# 2. Fallback to isolated Chromium/Brave/Chrome --app window
+for browser in ("brave-browser", "chromium", "google-chrome", "vivaldi"):
+    if shutil.which(browser):
+        subprocess.run([browser, f"--app={url}", f"--user-data-dir=/tmp/suite-app-{title.replace(' ','')}"])
+        sys.exit(0)
+
+# 3. Last-resort Firefox standalone window
+subprocess.run(["firefox", "--new-window", url])
