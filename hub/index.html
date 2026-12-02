@@ -33,7 +33,7 @@ document.getElementById('cards').innerHTML=d.apps.map(a=>`
 <span class="pill ${a.online?'on':'off'}"><span class="dot"></span>${a.online?'ONLINE':'OFFLINE'}</span></div>
 <div class="desc">${a.desc}</div></div>
 <div class="btns">
-${a.online?`<button class="primary" onclick="openApp(${a.port})">Open App</button><button class="danger" onclick="ctl('stop','${a.id}')">Stop</button>`
+${a.online?`<button class="primary" onclick="ctl('open_win','${a.id}')">Open App</button><button class="danger" onclick="ctl('stop','${a.id}')">Stop</button>`
 :`<button class="primary" onclick="ctl('start','${a.id}')">Launch Service</button>`}
 </div></div>`).join('');
 document.getElementById('trap-list').innerHTML=Object.entries(d.traps).map(([p,ok])=>`<span class="pill ${ok?'on':'off'}" style="margin-left:6px">:${p} ${ok?'ACTIVE':'CLOSED'}</span>`).join('');

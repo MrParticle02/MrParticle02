@@ -56,6 +56,11 @@ class HubHandler(http.server.BaseHTTPRequestHandler):
             for a in APPS:
                 if a["id"] == app_id:
                     subprocess.Popen([a["cmd"]], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
+        elif action == "open_win":
+            for a in APPS:
+                if a["id"] == app_id:
+                    url = f"http://127.0.0.1:{a['port']}"
+                    subprocess.Popen([f"{HOME}/.local/bin/suite-window", url, a["name"]], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
         elif action == "stop":
             for a in APPS:
                 if a["id"] == app_id:
