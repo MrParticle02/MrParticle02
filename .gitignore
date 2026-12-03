@@ -1,8 +1,12 @@
-venv/
-.venv/
+# Python & Django
 __pycache__/
 *.py[cod]
-.env
-*.bak
 *.sqlite3
-*.pyc
+*.bak
+.env
+venv/
+.venv/
+
+# OS & Logs
+.DS_Store
+*.log
