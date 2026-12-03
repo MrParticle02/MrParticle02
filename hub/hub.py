@@ -9,6 +9,7 @@ APPS = [
     {"id": "vaultgen",   "name": "VaultGen",   "port": 8001, "desc": "Master-password encrypted password & TOTP 2FA generator.", "cmd": f"{HOME}/.local/bin/launch-vaultgen"},
     {"id": "netlab",     "name": "NetLab",     "port": 8002, "desc": "Interactive DNS, TCP/UDP socket, TLS & router TTL hop lab.", "cmd": f"{HOME}/.local/bin/launch-netlab"},
     {"id": "decoynet",   "name": "DecoyNet",   "port": 8003, "desc": "Multi-port TCP honeypot trapping SSH (:2222), Telnet (:2323) & HTTP (:8088).", "cmd": f"{HOME}/.local/bin/launch-decoynet"},
+    {"id": "portrecon",  "name": "PortRecon",  "port": 8004, "desc": "Local LAN & IoT device auditor with ARP mapping and port checks.", "cmd": f"{HOME}/.local/bin/launch-portrecon"},
 ]
 
 def port_open(port):
@@ -66,7 +67,7 @@ class HubHandler(http.server.BaseHTTPRequestHandler):
                 if a["id"] == app_id:
                     subprocess.run(["pkill", "-9", "-f", f"127.0.0.1:{a['port']}"], stderr=subprocess.DEVNULL)
         elif action == "stop_all":
-            for p in (8000, 8001, 8002, 8003):
+            for p in (8000, 8001, 8002, 8003, 8004):
                 subprocess.run(["pkill", "-9", "-f", f"127.0.0.1:{p}"], stderr=subprocess.DEVNULL)
 
         self.send_response(200)
