@@ -66,21 +66,23 @@ def packet_callback(packet):
             data["sport"], data["dport"], data["flags"], data["proc"] = sp, dp, str(packet[TCP].flags), proc
             data["seq"], data["ack"], data["win"] = packet[TCP].seq, packet[TCP].ack, packet[TCP].window
 
-            # Port scan tracking (15+ unique dports in 10s)
-            if dp < 32768:
+            is_lan = src.startswith(("192.168.", "10.", "127.")) and dst.startswith(("192.168.", "10.", "127."))
+
+            # Port scan tracking: only count inbound SYN probes (not normal established ACK replies)
+            if str(packet[TCP].flags) == "S" and dp < 32768 and not is_lan:
                 scan_tracker[src][dp] = now
             scan_tracker[src] = {p: t for p, t in scan_tracker[src].items() if now - t <= 10}
             if len(scan_tracker[src]) >= 15:
                 data["alert"] = "Port Scan"
                 log_alert(f"scan:{src}", "HIGH", "Port-Scan Burst", f"{src} probed {len(scan_tracker[src])} ports", proc)
 
-            # High-risk legacy/lateral ports
-            if dp in (21, 23) or sp in (21, 23):
+            # High-risk legacy/lateral ports (check destination port only; downgrade local LAN SMB)
+            if dp in (21, 23):
                 data["alert"] = "Insecure Proto"
                 log_alert(f"leg:{src}:{dst}:{dp}", "HIGH", "FTP/Telnet Traffic", f"{src}:{sp} -> {dst}:{dp}", proc)
-            elif dp in (445, 3389, 6667):
+            elif dp in (445, 3389, 6667) and not is_lan:
                 data["alert"] = "Risky Port"
-                log_alert(f"risk:{dst}:{dp}", "MED", f"Port {dp} Connection", f"{src} -> {dst}:{dp}", proc)
+                log_alert(f"risk:{dst}:{dp}", "HIGH", f"External Port {dp} Connection", f"{src} -> {dst}:{dp}", proc)
 
             if packet.haslayer(Raw):
                 raw_bytes = bytes(packet[Raw].load)
