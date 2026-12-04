@@ -21,7 +21,7 @@ pip install -r requirements.txt
 python3 hub/hub.py
 ```
 
-## 🛡️ Featured Project: [Nobara Security Suite](https://github.com)
+## 🛡️ Featured Project: [Nobara Security Suite](https://github.com/MrParticle02/nobara-security-suite)
 A unified, local-first Linux security command center combining real-time Scapy packet inspection & local Ollama AI triage, an encrypted PBKDF2/Fernet credential vault, interactive protocol labs, multi-port honeypots, a LAN/IoT device auditor, and an active `journalctl` log sentinel.
 
-[![Nobara Security Suite Master Hub](https://githubusercontent.com)](https://github.com)
+[![Nobara Security Suite Master Hub](https://raw.githubusercontent.com/MrParticle02/nobara-security-suite/main/assets/master-hub.png)](https://github.com/MrParticle02/nobara-security-suite)
